@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://cu5cxer1vhffl"]
+
+[ext_resource type="Texture2D" uid="uid://b43xpsvcvo80q" path="res://icon.svg" id="1_fwrpy"]
+[ext_resource type="PackedScene" uid="uid://c8icsh8fcq0qq" path="res://scenes/player/player.tscn" id="2_1b5pw"]
+[ext_resource type="PackedScene" uid="uid://djk8alpfp4nxv" path="res://scenes/UI/UI.tscn" id="3_1b5pw"]
+[ext_resource type="PackedScene" uid="uid://cvh0j6i3byn4k" path="res://scenes/objects/money/money.tscn" id="4_2h0ng"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fwrpy"]
+size = Vector2(16, 15)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2h0ng"]
+noise_type = 2
+frequency = 0.3356
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4qw0f"]
+width = 20
+height = 20
+noise = SubResource("FastNoiseLite_2h0ng")
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_fwrpy")
+
+[node name="Player" parent="." instance=ExtResource("2_1b5pw")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(46, -3)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-6, 2.5)
+shape = SubResource("RectangleShape2D_fwrpy")
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(2, -5, -14, -5, -14, 11, 2, 11)
+
+[node name="CanvasLayer" parent="." instance=ExtResource("3_1b5pw")]
+
+[node name="Money" parent="." instance=ExtResource("4_2h0ng")]
+position = Vector2(24, -40)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(7.62939e-06, 4)
+scale = Vector2(10.4, 7.6)
+texture = SubResource("NoiseTexture2D_4qw0f")

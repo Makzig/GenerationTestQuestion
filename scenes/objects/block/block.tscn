@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dg536sfhpix80"]
+
+[ext_resource type="Texture2D" uid="uid://5dfo2fcebt2c" path="res://assets/block.png" id="1_q61sx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vuiig"]
+size = Vector2(16, 16)
+
+[node name="Block" type="StaticBody2D"]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_vuiig")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_q61sx")

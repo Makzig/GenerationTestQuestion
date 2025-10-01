@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://bnspywxweyt6u"]
+
+[ext_resource type="Script" uid="uid://cukx3g2bhridp" path="res://scripts/state_machine/state_machine.gd" id="1_g3su0"]
+[ext_resource type="Script" uid="uid://svweerik0nrp" path="res://scenes/objects/enemy/idle.gd" id="2_r7elx"]
+[ext_resource type="Texture2D" uid="uid://c42rafaans61m" path="res://assets/enemy.png" id="3_mo451"]
+[ext_resource type="Script" uid="uid://ur71yva3wm5k" path="res://scenes/objects/enemy/walk.gd" id="3_r7elx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r7elx"]
+radius = 6.0
+
+[node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
+z_index = 1
+y_sort_enabled = true
+collision_layer = 2
+collision_mask = 3
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("current_state")]
+script = ExtResource("1_g3su0")
+current_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://cukx3g2bhridp"
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("2_r7elx")
+metadata/_custom_type_script = "uid://xivtylhjtppx"
+
+[node name="Timer" type="Timer" parent="StateMachine/Idle"]
+wait_time = 1.5
+one_shot = true
+
+[node name="Walk" type="Node" parent="StateMachine" node_paths=PackedStringArray("ray_cast")]
+script = ExtResource("3_r7elx")
+ray_cast = NodePath("../../RayCast2D")
+metadata/_custom_type_script = "uid://xivtylhjtppx"
+
+[node name="Timer" type="Timer" parent="StateMachine/Walk"]
+wait_time = 2.5
+one_shot = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("3_mo451")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 0.00217365
+shape = SubResource("CircleShape2D_r7elx")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+rotation = 0.00633298
+target_position = Vector2(20, 0)
+collision_mask = 3

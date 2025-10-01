@@ -1,0 +1,62 @@
+[gd_scene load_steps=10 format=3 uid="uid://c8icsh8fcq0qq"]
+
+[ext_resource type="Script" uid="uid://cukx3g2bhridp" path="res://scripts/state_machine/state_machine.gd" id="1_8afob"]
+[ext_resource type="Texture2D" uid="uid://dtjxlvg1rhdv7" path="res://assets/playerl.png" id="1_p47bc"]
+[ext_resource type="Script" uid="uid://chs0roe714lof" path="res://scenes/player/movement_state.gd" id="2_gmlin"]
+[ext_resource type="Script" uid="uid://bvhbbdjsy6s4h" path="res://scenes/player/dead.gd" id="4_75vfm"]
+[ext_resource type="Script" uid="uid://v6mr1uygwjga" path="res://scenes/player/dash.gd" id="4_lvxji"]
+[ext_resource type="Script" uid="uid://cxegm7braqgjr" path="res://scenes/player/won.gd" id="6_0owmy"]
+[ext_resource type="Script" uid="uid://blk3ghwxdwoj" path="res://scenes/player/detect_area.gd" id="6_75vfm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dovo2"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0owmy"]
+radius = 6.0
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+z_index = 1
+y_sort_enabled = true
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_p47bc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_dovo2")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("current_state")]
+script = ExtResource("1_8afob")
+current_state = NodePath("Movement")
+metadata/_custom_type_script = "uid://cukx3g2bhridp"
+
+[node name="Movement" type="Node" parent="StateMachine"]
+script = ExtResource("2_gmlin")
+metadata/_custom_type_script = "uid://xivtylhjtppx"
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("4_75vfm")
+metadata/_custom_type_script = "uid://xivtylhjtppx"
+
+[node name="Dash" type="Node" parent="StateMachine" node_paths=PackedStringArray("dash_area")]
+script = ExtResource("4_lvxji")
+dash_speed = 10000.0
+dash_time = 0.2
+dash_area = NodePath("../../DetectArea")
+metadata/_custom_type_script = "uid://xivtylhjtppx"
+
+[node name="Timer" type="Timer" parent="StateMachine/Dash"]
+one_shot = true
+
+[node name="Won" type="Node" parent="StateMachine" node_paths=PackedStringArray("detect_area_collision")]
+script = ExtResource("6_0owmy")
+detect_area_collision = NodePath("../../DetectArea/CollisionShape2D")
+metadata/_custom_type_script = "uid://xivtylhjtppx"
+
+[node name="DetectArea" type="Area2D" parent="."]
+collision_mask = 2
+script = ExtResource("6_75vfm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectArea"]
+shape = SubResource("CircleShape2D_0owmy")
